@@ -85,8 +85,38 @@ def test_app_sem_docs_e_erro_interno(monkeypatch):
     assert "falha simulada" not in r.text
 
 
+def _hosts_da_csp(csp):
+    """Hosts exatos das fontes da CSP, por parse de URL (nunca substring)."""
+    from urllib.parse import urlparse
+
+    hosts = set()
+    for diretiva in csp.split(";"):
+        for fonte in diretiva.split()[1:]:
+            host = urlparse(fonte).hostname
+            if host:
+                hosts.add(host)
+    return hosts
+
+
 def test_docs_csp_propria():
     c = TestClient(create_app(Config(docs=True)))
     r = c.get("/docs")
     assert r.status_code == 200
-    assert "cdn.jsdelivr.net" in r.headers["content-security-policy"]
+    # Comparação de hostname exato após parse: substring aceitaria
+    # cdn.jsdelivr.net.evil.example ou evil.example/cdn.jsdelivr.net
+    # (CodeQL py/incomplete-url-substring-sanitization, alerta #20).
+    assert _hosts_da_csp(r.headers["content-security-policy"]) == {
+        "cdn.jsdelivr.net",  # script/style do Swagger UI
+        "fastapi.tiangolo.com",  # favicon do Swagger UI (img-src)
+    }
+
+
+def test_csp_host_substring_nao_conta():
+    # Regressão do alerta #20: o nome permitido em posição arbitrária
+    # da URL não pode ser aceito como o host permitido.
+    for csp_maliciosa in (
+        "script-src https://cdn.jsdelivr.net.evil.example",
+        "script-src https://evil.example/cdn.jsdelivr.net",
+        "script-src https://evilcdn.jsdelivr.net.example",
+    ):
+        assert "cdn.jsdelivr.net" not in _hosts_da_csp(csp_maliciosa)

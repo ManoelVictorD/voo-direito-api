@@ -30,6 +30,38 @@ conta, sem dado pessoal, sem persistência, sem chamada a URL de terceiro.
 | Ambiente de produção inseguro | Fail-closed: apelido de produção exige chave e nasce sem `/docs`; ambiente desconhecido não sobe | `config.py`, testes |
 | Informação errada ao passageiro | Cada direito com norma/vigência/fonte/data; regra não vigente nunca aplicada; aviso educativo | testes de vigência |
 
+## Cobertura por catálogo (A57–A64)
+
+- **A57 catálogo de ameaças:** superfície = API HTTP sem conta/dado pessoal
+  + demo estática no Pages. Linhas aplicáveis na tabela acima (entrada
+  hostil, DoS, XSS, SSRF, replay, log, supply chain, workflow, frescor,
+  TOCTOU, ambiente); linhas de banco/autenticação de usuário/pagamento/
+  upload = N/A por superfície inexistente (seção final). Cobertura
+  absoluta não é declarada; gap nomeado vira correção na mesma passada.
+- **A58 ASVS:** L1 aplicável a API pública sem autenticação de usuário
+  final nem dado sensível (validação, headers, rate limit, erro sem eco);
+  L2/L3 de sessão/conta = N/A por superfície inexistente. A chave de API
+  opcional e o HMAC de webhook seguem a mesma régua de segredo de ambiente.
+- **A59 LLM/agente/MCP:** N/A — sem IA, agente ou MCP; a resposta é regra
+  determinística sobre dados versionados, auditável linha a linha.
+- **A60 KEV ∩ inventário:** lock pinado + pip-audit, Trivy, Dependabot e
+  dependency-review no CI cobrem o inventário; cruzamento diário com o
+  feed KEV é rotina da conta, e alerta aberto reprova a auditoria.
+- **A61 SLSA/proveniência:** sem release binária pública (API roda do
+  código-fonte; demo via Pages a partir do commit); SBOM gerado no CI.
+  Proveniência de release = N/A enquanto não houver release.
+- **A62 cloud/K8s/IoT/mobile/desktop:** N/A — só HTTP + web estática;
+  o Dockerfile é empacotamento local com usuário sem privilégio e
+  filesystem read-only, sem orquestrador nem superfície nativa.
+- **A63 humano:** passageiro sob pressão no aeroporto — linguagem simples
+  ("o que exigir"), aviso educativo em toda resposta, nenhum pedido de
+  senha/documento; engenharia social contra o mantenedor entra no plano
+  de incidentes (`docs/INCIDENT-RESPONSE.md`).
+- **A64 detecção/resposta exercitada:** `docs/INCIDENT-RESPONSE.md`,
+  uptime agendado, canário A49 plantado com trava de leitura e frescor
+  que falha no CI; regra vencida aplicada ao passageiro é o cenário
+  exercitado número 1 (testes de vigência nas bordas).
+
 ## Canário A49 — plantado
 
 Token de detecção plantado em 18/12/2026 pela rota padrão do programa

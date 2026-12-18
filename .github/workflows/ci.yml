@@ -47,6 +47,8 @@ jobs:
       - run: ruff format --check .
       - run: mypy src
       - run: python -m pytest -q --cov=src --cov-report=term-missing
+      - name: Orçamento de performance (A86, reprova)
+        run: python scripts/perf_budget.py
       - name: Mutação dirigida + frescor (onda 3)
         run: |
           python scripts/mutation_check.py
