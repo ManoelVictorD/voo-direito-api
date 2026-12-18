@@ -384,10 +384,17 @@ def create_app(config: Config | None = None) -> FastAPI:
         """Eventos de vigência de norma prontos para o integrador agendar.
 
         Sem persistência e sem chamada a URL de terceiro: devolve cada
-        evento com o corpo canônico e, havendo segredo configurado, a
-        assinatura HMAC para o cabeçalho X-Voo-Assinatura.
+        evento com o corpo canônico e a assinatura HMAC para o cabeçalho
+        X-Voo-Assinatura. Sem segredo configurado a rota recusa (503),
+        igual a /validar: evento não assinado nunca sai como se fosse o
+        canal oficial (ESP-05, 18/12/2026).
         """
         exigir_chave(x_api_key)
+        if not cfg.webhook_secret:
+            raise HTTPException(
+                status_code=503,
+                detail="VOO_WEBHOOK_SECRET não configurado neste servidor",
+            )
         pedido = await ler_json(request)
         referencia_bruta = pedido.get("referencia")
         if referencia_bruta is not None and not isinstance(referencia_bruta, str):
@@ -400,12 +407,11 @@ def create_app(config: Config | None = None) -> FastAPI:
                 "evento": evento,
                 "corpo_canonico": serializar(evento).decode("utf-8"),
             }
-            if cfg.webhook_secret:
-                item["cabecalho_x_voo_assinatura"] = assinar(evento, cfg.webhook_secret, agora)
+            item["cabecalho_x_voo_assinatura"] = assinar(evento, cfg.webhook_secret, agora)
             eventos.append(item)
         return {
             "eventos": eventos,
-            "assinado": bool(cfg.webhook_secret),
+            "assinado": True,
             "como_validar": "POST /v1/webhook/validar com {corpo, assinatura} ou HMAC-SHA256 "
             "de '<timestamp>.<corpo>' com o segredo compartilhado, tolerância de 5 minutos",
             "versao_dados": metadados()["versao_dados"],

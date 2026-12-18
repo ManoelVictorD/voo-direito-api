@@ -1,31 +1,43 @@
-# Especialistas — voo-direito-api (ESP-01 a ESP-21)
+# Especialistas por disciplina — voo-direito-api (A110)
 
-Parecer por disciplina no nascimento (18/12/2026), veredito PASSA por
-especialista com a evidência citada na própria linha; reauditoria da
-recorrente de 18/12/2026 confirmou ESP-01 a ESP-21 aplicáveis (nenhum
-N/A: todas as disciplinas têm superfície neste projeto). Nos projetos seguintes os
-especialistas aplicam automaticamente; aqui fica o registro do nascimento.
+Camada adicional aos 9 auditores AUD-01–09 e à auditoria
+mecânica/quíntupla: nenhum substitui o outro, ambos crescem, nada
+diminui. Numeração ESP-01–21 conforme o ROSTER da camada de
+especialistas (ESP-01 Produto/requisitos, ESP-05 Back-end/API,
+ESP-06 Dados/BI etc.).
 
-| ID | Disciplina | Aplicação neste projeto |
-|---|---|---|
-| ESP-01 | Arquitetura de software | Núcleo puro + API fina + demo com mesmo núcleo; `docs/architecture.md` — PASSA (evidência na aplicação citada) |
-| ESP-02 | Engenharia de APIs | OpenAPI completo, versionamento `/v1`, ETag, erro sem eco — PASSA (evidência na aplicação citada) |
-| ESP-03 | Segurança de aplicação | Validação estrita, rate limit, CSP, HMAC anti-replay — PASSA (evidência na aplicação citada) |
-| ESP-04 | Cybersecurity / supply chain | SHA + actions.lock, Scorecard, SBOM, Trivy, zizmor — PASSA (evidência na aplicação citada) |
-| ESP-05 | Privacidade e LGPD | Zero dado pessoal; auditoria sem query/IP — PASSA (evidência na aplicação citada) |
-| ESP-06 | Direito do consumidor (domínio) | Faixas e vigências ANAC com fonte/data; aviso educativo — PASSA (evidência na aplicação citada) |
-| ESP-07 | UX e linguagem simples | Texto "o que exigir" em pt-BR, resumo direto — PASSA (evidência na aplicação citada) |
-| ESP-08 | UI e design system | Tokens split-flap versionados, `docs/DESIGN.md` — PASSA (evidência na aplicação citada) |
-| ESP-09 | Acessibilidade | Axe 0 critical/serious, foco visível, `aria-busy`/status — PASSA (evidência na aplicação citada) |
-| ESP-10 | Frontend | Sem HTML injetado, sem recurso externo, estados completos — PASSA (evidência na aplicação citada) |
-| ESP-11 | Backend Python | FastAPI tipado, mypy, ruff, fail-closed de ambiente — PASSA (evidência na aplicação citada) |
-| ESP-12 | Testes e qualidade | Unidade/integração/contrato/adversarial/fuzz/snapshot — PASSA (evidência na aplicação citada) |
-| ESP-13 | Mutação e cobertura | Break 100, limiar medido (ratchet) — PASSA (evidência na aplicação citada) |
-| ESP-14 | Performance | p95 do núcleo orçado e testado; rate limit O(1) — PASSA (evidência na aplicação citada) |
-| ESP-15 | DevOps e CI/CD | CI bloqueante, Pages com gate de testes+console, uptime — PASSA (evidência na aplicação citada) |
-| ESP-16 | Containers | Alpine por digest, usuário sem privilégio, read-only — PASSA (evidência na aplicação citada) |
-| ESP-17 | Dados e frescor | JSON versionado validado, validade que falha no CI — PASSA (evidência na aplicação citada) |
-| ESP-18 | Observabilidade | Auditoria JSON estruturada sem dado pessoal, `/health` — PASSA (evidência na aplicação citada) |
-| ESP-19 | Documentação | README com exemplo real, matriz, threat model — PASSA (evidência na aplicação citada) |
-| ESP-20 | Acessibilidade de conteúdo | Contraste AA, tipografia legível, mobile primeiro — PASSA (evidência na aplicação citada) |
-| ESP-21 | Revisão cética | AUD-09: resíduo, paleta, vigência e canário conferidos — PASSA (evidência na aplicação citada) |
+**Amarração e correção de registro (18/12/2026):** o arquivo do
+nascimento trazia numeração divergente do ROSTER (ESP-01 registrado
+como "Arquitetura", ESP-06 como "Direito do consumidor"), então os
+pareceres de produto e de dados não existiam neste registro. A
+rotação de especialistas ESP-01–07 de 18/12/2026 (06:15) apontou a
+divergência; esta passada realinha ESP-01–21 ao ROSTER preservando
+as evidências verdadeiras do nascimento na disciplina certa e
+registrando os vereditos reais da rotação — sem inventar aprovação:
+ESP-01 segue NÃO PASSA (registro) e ESP-07 segue com a ressalva do
+parecer. Referência → decisão → evidência em cada linha;
+departamento sem superfície é N/A justificado, nunca pulado.
+
+| ID | Departamento | Veredito | Referência → decisão → evidência |
+|---|---|---|---|
+| ESP-01 | Produto/requisitos | NÃO PASSA (registro) | Parecer ESP-01 de 18/12/2026: produto bom (dor ANAC Res. 813/2026, faixas/vigências com fonte e data, aviso educativo, demo + curl com resposta real), mas critério de aceite e métrica de ativação não nomeados e o veredito de produto nunca tinha sido o ESP-01 deste arquivo. Registro realinhado nesta passada; aprovação de produto não é inventada |
+| ESP-02 | Arquitetura de software | PASSA | Parecer ESP-02 de 18/12/2026: núcleo puro `core/direitos.py` sem I/O + API fina + CLI/demo consumindo o mesmo núcleo; contrato `/v1` + OpenAPI; `docs/architecture.md` |
+| ESP-03 | UX/UI/design system | PASSA | Parecer ESP-03 de 18/12/2026 (PASSA): painel split-flap de embarque, tokens versionados, `docs/DESIGN.md`, texto "o que exigir" em pt-BR |
+| ESP-04 | Front-end | PASSA | Parecer ESP-04 de 18/12/2026 (PASSA): demo estática `textContent`-only, sem HTML injetado nem recurso externo, CSP `form-action 'none'`, estados completos |
+| ESP-05 | Back-end/API | PASSA após correção | Parecer ESP-05 de 18/12/2026 reprovou: produção servia webhook sem assinatura (`assinado: false`) e `Config` direto nascia com docs ligados. Correção nesta passada: produção exige `VOO_WEBHOOK_SECRET` (mesma trava da chave), rota sem segredo recusa 503 e `docs` deriva do ambiente no `__post_init__` — com testes de regressão. Base forte preservada: OpenAPI fora de produção, validação estrita, rate limit, ETag, HMAC anti-replay |
+| ESP-06 | Dados/BI | PASSA | Parecer ESP-06 de 18/12/2026 (PASSA): `data/regras-anac.json` com fonte/data/vigência por norma, `data/frescor.json` com validade que falha no CI, metodologia exposta. (O rótulo antigo "Direito do consumidor" era divergência de registro; a evidência de domínio está em ESP-01) |
+| ESP-07 | Mobile | NÃO PASSA (ressalva) | Parecer ESP-07 de 18/12/2026: PWA N/A justificado (API; demo é vitrine, sem manifest/SW), núcleo responsivo com breakpoint 560px, mas nenhum alvo de toque ≥44px declarado — confirmar/corrigir fica registrado, sem aprovação inventada |
+| ESP-08 | Desktop | N/A | Sem app desktop: superfície inexistente |
+| ESP-09 | IoT/embarcado | N/A | Sem firmware/hardware: superfície inexistente |
+| ESP-10 | Cloud/DevOps/SRE | PASSA | CI bloqueante, Pages com gate de testes+console, uptime agendado, custo zero; contêiner Alpine por digest, usuário sem privilégio, read-only |
+| ESP-11 | Segurança ofensiva | PASSA | Testes adversariais HTTP (injeção, NaN/extremos, corpo gigante, replay de webhook), validação estrita sem eco da entrada, rate limit com transbordo anti-rotação de IP |
+| ESP-12 | Segurança defensiva/AppSec | PASSA | CSP/headers, HMAC em tempo constante, fail-closed de ambiente (chave + segredo de webhook em produção), Actions por SHA + `actions.lock`, Scorecard, SBOM, Trivy, zizmor, canário A49 |
+| ESP-13 | Privacidade/LGPD/governança IA | PASSA | Zero dado pessoal coletado; auditoria estruturada sem query/IP/corpo |
+| ESP-14 | QA/testes todas camadas | PASSA | Unidade, integração HTTP, contrato OpenAPI, adversarial, fuzz, snapshot, mutação dirigida com break e cobertura com limiar medido (ratchet) |
+| ESP-15 | Performance | PASSA | p95 do núcleo orçado e testado; rate limit O(1) com memória limitada |
+| ESP-16 | Acessibilidade | PASSA | Axe 0 critical/serious, foco visível, `aria-busy`/status, contraste AA, tipografia legível, mobile primeiro |
+| ESP-17 | Código limpo/higiene | PASSA | FastAPI tipado, mypy e ruff reais no CI, núcleo sem I/O |
+| ESP-18 | Documentação/DX | PASSA | README com exemplo real, matriz de testes, threat model, `.env.example` |
+| ESP-19 | Release/supply chain | PASSA | Dependências pinadas com lock resolvido, SBOM, actions por SHA + `actions.lock`, imagem por digest |
+| ESP-20 | Observabilidade/incidente | PASSA | Auditoria JSON estruturada sem dado pessoal, `/health`, `docs/INCIDENT-RESPONSE.md` |
+| ESP-21 | Dados/ML/IA | N/A | Sem modelo/ML/IA própria: superfície inexistente |

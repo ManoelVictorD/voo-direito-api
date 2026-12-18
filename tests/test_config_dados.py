@@ -120,3 +120,32 @@ def test_csp_host_substring_nao_conta():
         "script-src https://evilcdn.jsdelivr.net.example",
     ):
         assert "cdn.jsdelivr.net" not in _hosts_da_csp(csp_maliciosa)
+
+
+def test_prod_sem_webhook_secret_nao_sobe(monkeypatch):
+    # ESP-05 (18/12/2026): produção servia webhook sem assinatura
+    # (assinado: false). Mesma trava da api_key: sem segredo, não sobe.
+    with pytest.raises(RuntimeError, match="VOO_WEBHOOK_SECRET"):
+        Config(ambiente="prod", api_key="chave-teste")
+    monkeypatch.setenv("VOO_ENV", "production")
+    monkeypatch.setenv("VOO_API_KEY", "chave-teste")
+    monkeypatch.delenv("VOO_WEBHOOK_SECRET", raising=False)
+    with pytest.raises(RuntimeError, match="VOO_WEBHOOK_SECRET"):
+        Config.do_ambiente()
+
+
+def test_config_direto_deriva_docs_do_ambiente():
+    # ESP-05: Config(ambiente="prod", ...) construído direto nascia com
+    # docs=True; só do_ambiente() desligava. Derivar no __post_init__.
+    prod = Config(ambiente="prod", api_key="chave-teste", webhook_secret="segredo-teste")
+    assert prod.docs is False
+    assert Config(ambiente="staging").docs is False
+    assert Config(ambiente="dev").docs is True
+    # Explícito do operador continua mandando.
+    assert (
+        Config(
+            ambiente="prod", api_key="chave-teste", webhook_secret="segredo-teste", docs=True
+        ).docs
+        is True
+    )
+    assert Config(ambiente="dev", docs=False).docs is False

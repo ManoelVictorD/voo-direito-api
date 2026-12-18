@@ -6,6 +6,7 @@ services:
     environment:
       VOO_ENV: prod
       VOO_DOCS: "false"
+      VOO_WEBHOOK_SECRET: ${VOO_WEBHOOK_SECRET:?defina VOO_WEBHOOK_SECRET}
       VOO_API_KEY: ${VOO_API_KEY:?defina VOO_API_KEY no ambiente}
     read_only: true
     cap_drop:

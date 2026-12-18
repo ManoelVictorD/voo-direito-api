@@ -6,6 +6,12 @@ conhecidos sobem. Qualquer apelido de produção (``production``,
 literal ``prod`` era reconhecido e ``VOO_ENV=production`` subia
 sem chave e com docs ligados. Ambiente desconhecido é erro de
 configuração e a API não sobe, em vez de cair no modo dev permissivo.
+
+Fechamento ESP-05 (18/12/2026): produção também exige
+``VOO_WEBHOOK_SECRET`` (antes subia e servia webhook sem assinatura,
+``assinado: false``) e ``docs`` é derivado do ambiente também na
+construção direta de ``Config`` — produção/homologação nascem sem
+docs por padrão, explícito do operador continua mandando.
 """
 
 from __future__ import annotations
@@ -63,17 +69,25 @@ class Config:
     webhook_secret: str = ""
     rate_limit_por_minuto: int = 120
     max_body_bytes: int = 65_536
-    docs: bool = True
+    # None = derivar do ambiente no __post_init__ (só dev nasce com docs).
+    docs: bool | None = None
 
     def __post_init__(self) -> None:
         # A trava vale também para construção direta (testes, embed),
         # não só para Config.do_ambiente().
         ambiente = _validar_ambiente(self.ambiente)
         object.__setattr__(self, "ambiente", ambiente)
+        if self.docs is None:
+            object.__setattr__(self, "docs", ambiente in AMBIENTES_DESENVOLVIMENTO)
         if ambiente in AMBIENTES_PRODUCAO and not self.api_key:
             raise RuntimeError(
                 f"VOO_ENV={ambiente} exige VOO_API_KEY "
                 "(fail-closed: API pública sem chave não sobe)."
+            )
+        if ambiente in AMBIENTES_PRODUCAO and not self.webhook_secret:
+            raise RuntimeError(
+                f"VOO_ENV={ambiente} exige VOO_WEBHOOK_SECRET "
+                "(fail-closed: produção não serve webhook sem assinatura)."
             )
 
     @property

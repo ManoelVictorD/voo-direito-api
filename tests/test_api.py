@@ -142,8 +142,9 @@ def test_webhook_sem_segredo_503():
         c.post("/v1/webhook/validar", json={"corpo": "x", "assinatura": "t=1,v1=2"}).status_code
         == 503
     )
+    # Antes devolvia eventos com assinado: false (ESP-05); agora recusa.
     r = c.post("/v1/webhook/regras", json={"referencia": "2026-09-01"})
-    assert r.json()["assinado"] is False
+    assert r.status_code == 503
 
 
 def test_api_key_exigida_quando_configurada():
@@ -178,7 +179,10 @@ def test_config_fail_closed():
         Config(ambiente="producao-sem-chave")
     with pytest.raises(RuntimeError):
         Config(ambiente="prod")
-    assert Config(ambiente="prod", api_key="x").producao is True
+    assert (
+        Config(ambiente="prod", api_key="chave-teste", webhook_secret="segredo-teste").producao
+        is True
+    )
 
 
 def test_auditoria_sem_query(caplog):
@@ -192,3 +196,11 @@ def test_auditoria_sem_query(caplog):
     assert "espera_horas" not in texto
     assert "rota-secreta" not in texto
     assert json.loads(caplog.records[-1].message)["rota"] == "outra"
+
+
+def test_webhook_regras_sem_segredo_recusa_503():
+    # Sem segredo a rota recusa (503), igual a /validar — nunca devolve
+    # evento não assinado como se fosse o canal oficial.
+    c = TestClient(create_app(Config()))
+    r = c.post("/v1/webhook/regras", json={"referencia": "2026-09-01"})
+    assert r.status_code == 503

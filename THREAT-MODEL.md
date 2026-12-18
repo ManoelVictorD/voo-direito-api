@@ -21,6 +21,7 @@ conta, sem dado pessoal, sem persistência, sem chamada a URL de terceiro.
 | Clickjacking | `X-Frame-Options: DENY` + CSP `frame-ancestors 'none'` na API; frame-buster na demo (Pages não aceita header) | testes de headers |
 | SSRF pelo webhook | A API nunca chama URL de terceiro; devolve evento assinado para o integrador agendar | `core/webhook.py` |
 | Replay/adulteração de webhook | HMAC-SHA256 sobre `t.corpo`, tolerância de 5 min, comparação em tempo constante | testes de assinatura |
+| Webhook servido sem assinatura em produção (integrador agenda evento não assinado achando que é o canal oficial) | Produção exige `VOO_WEBHOOK_SECRET` para subir (mesma trava da chave) e rota de webhook sem segredo recusa 503 em qualquer ambiente | `config.py`, `app.py`, testes de fail-closed/503 |
 | Vazamento em log | Auditoria só com método/rota conhecida/status/duração; sem query, corpo ou IP | teste de auditoria |
 | Segredo no repositório | Gitleaks + TruffleHog/secret-scan, push protection, `.env` fora do git | CI |
 | Dependência vulnerável | Lock pinado, pip-audit, Trivy, dependency-review, Dependabot, Scorecard | CI |

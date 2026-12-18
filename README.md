@@ -96,8 +96,10 @@ valor fora do domínio é `422` sem eco da entrada.
 
 ## Configuração
 
-Variáveis de ambiente (ver `.env.example`): `VOO_ENV`, `VOO_API_KEY` (exigida
-em produção — fail-closed), `VOO_WEBHOOK_SECRET`, `VOO_RATE_LIMIT_PER_MINUTE`,
+Variáveis de ambiente (ver `.env.example`): `VOO_ENV`, `VOO_API_KEY` e
+`VOO_WEBHOOK_SECRET` (ambas exigidas em produção — fail-closed; sem segredo
+as rotas de webhook recusam com 503, nunca servem evento não assinado),
+`VOO_RATE_LIMIT_PER_MINUTE`,
 `VOO_MAX_BODY_BYTES`, `VOO_DOCS`, `VOO_DADOS`. Docker: `docker compose up`
 (usuário sem privilégio, somente leitura, sem capabilities).
 
