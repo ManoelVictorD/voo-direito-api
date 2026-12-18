@@ -141,3 +141,6 @@ footer {
   form { grid-template-columns: 1fr; }
   .quadro { grid-template-columns: 1fr; }
 }
+
+/* Elevação ESP-07/16: alvo de toque mínimo de 44px. */
+button, a, input, select, textarea { min-height: 44px; }
