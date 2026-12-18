@@ -1,0 +1,14 @@
+services:
+  voo-direito-api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      VOO_ENV: prod
+      VOO_DOCS: "false"
+      VOO_API_KEY: ${VOO_API_KEY:?defina VOO_API_KEY no ambiente}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="voo-direito-api: painel de embarque dos seus direitos — o que exigir da companhia aérea por hora de espera sob as novas regras da ANAC (alimentação após 2h, hospedagem após 4h com pernoite).">
+<title>voo-direito-api — painel de embarque dos seus direitos</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="painel-topo">
+  <div class="linha-painel" aria-hidden="true"><span>VOO</span><span>DESTINO</span><span>ESPERA</span><span>DIREITO</span></div>
+  <h1>Seu voo atrasou.<br>O que você pode exigir?</h1>
+  <p class="subtitulo">Desde <strong>26/10/2026</strong> valem as novas regras de assistência da ANAC
+  (Resolução nº 813/2026): <strong>alimentação a partir de 2h</strong> de espera,
+  <strong>hospedagem e traslado a partir de 4h com pernoite</strong> — e a comunicação gratuita
+  após 1h <strong>não existe mais</strong>. Gire o painel e veja o seu direito, com a norma e a fonte.</p>
+  <div class="contadores" aria-label="Faixas de assistência">
+    <div><strong>2h</strong><span>alimentação</span></div>
+    <div><strong>4h</strong><span>hospedagem + traslado*</span></div>
+    <div><strong>7 dias</strong><span>reembolso de despesas</span></div>
+  </div>
+  <p class="nota-topo">* com pernoite. Informação ao passageiro: Resolução ANAC nº 819/2026, desde 25/11/2026.</p>
+</header>
+<main>
+<div class="faixa" role="note">
+  <strong>Aviso do painel:</strong> conteúdo educativo sobre as regras da ANAC — não é
+  aconselhamento jurídico. Guarde comprovantes e peça a declaração de contingência por escrito.
+  Esta página roda <strong>só no seu navegador</strong>: nada é enviado nem gravado.
+</div>
+  <section class="controles" aria-labelledby="titulo-controles">
+    <h2 id="titulo-controles">Monte a sua espera</h2>
+    <div class="atalhos" aria-label="Exemplos rápidos">
+      <button type="button" data-exemplo="curta">1h30 de atraso</button>
+      <button type="button" data-exemplo="almoco">3h · hora do almoço</button>
+      <button type="button" data-exemplo="pernoite">6h · só amanhã</button>
+      <button type="button" data-exemplo="cancelado">Voo cancelado</button>
+    </div>
+    <form id="formulario" novalidate>
+      <label class="campo-espera">Horas de espera
+        <span class="espera-linha">
+          <input id="espera" type="range" min="0" max="12" step="0.5" value="3">
+          <output id="espera-saida" for="espera">3h</output>
+        </span>
+      </label>
+      <label>Situação
+        <select id="situacao">
+          <option value="atraso">Atraso</option>
+          <option value="cancelamento">Cancelamento</option>
+          <option value="embarque-negado">Embarque negado</option>
+        </select>
+      </label>
+      <label>Bagagem
+        <select id="bagagem">
+          <option value="nenhuma">Sem problema</option>
+          <option value="extraviada">Extraviada</option>
+          <option value="danificada">Danificada</option>
+          <option value="atrasada">Atrasada</option>
+        </select>
+      </label>
+      <label class="interruptor"><input id="pernoite" type="checkbox"> A espera exige pernoite</label>
+      <label class="interruptor"><input id="pcd" type="checkbox"> Passageiro com deficiência</label>
+      <label class="interruptor"><input id="negada" type="checkbox"> A companhia não conseguiu assistir</label>
+      <button id="botao-ver" type="submit">Virar o painel</button>
+      <p id="erro" class="erro" role="alert"></p>
+    </form>
+    <p id="resumo" class="resumo" role="status"></p>
+    <p class="consulta-api">A mesma resposta pela API local:
+      <code id="consulta">GET /assistencia?espera_horas=3</code></p>
+  </section>
+  <section aria-labelledby="titulo-direitos">
+    <h2 id="titulo-direitos" class="titulo-quadro">Quadro de direitos</h2>
+    <div id="quadro" class="quadro" aria-busy="true"><article class="cartao estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-cartao" aria-hidden="true"></div><p>Virando as plaquetas do painel…</p></article></div>
+    <p id="vazio" class="vazio" data-estado="vazio" hidden>Nenhuma faixa de assistência atingida
+    ainda. Acompanhe o relógio: alimentação a partir de 2h, hospedagem a partir de 4h com pernoite.</p>
+  </section>
+  <section class="api" aria-labelledby="titulo-api">
+    <h2 id="titulo-api">Para quem desenvolve</h2>
+    <p>API livre local: <code>GET /assistencia?espera_horas=3.5&amp;pernoite=sim&amp;pcd=nao</code>
+    devolve cada direito com norma, vigência, fonte e data;
+    <code>POST /v1/webhook/regras</code> monta os eventos assinados de vigência de norma;
+    OpenAPI em <code>/openapi.json</code>, cache com ETag e auditoria sem dado pessoal.
+    Detalhes no README do repositório.</p>
+  </section>
+</main>
+<footer>voo-direito-api · dados <span id="versao-dados">2026.12.18</span> · nenhum dado sai desta página</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "consulta": {
+    "espera_horas": 6.0,
+    "pernoite": true,
+    "pcd": true,
+    "situacao": "cancelamento",
+    "assistencia_negada": true,
+    "bagagem": "extraviada",
+    "referencia": "2026-12-18"
+  },
+  "resumo": "Com 6h de espera (cancelamento), você já pode exigir: Informação clara sobre o voo e os seus direitos, Alimentação a partir de 2h de espera, Hospedagem e traslado a partir de 4h com pernoite, Reembolso das despesas comprovadas em até 7 dias, Reacomodação ou reembolso do bilhete — a escolha é sua, Assistência prioritária (passageiro com deficiência), Registro imediato: bagagem extraviada.",
+  "direitos": [
+    {
+      "id": "informacao",
+      "titulo": "Informação clara sobre o voo e os seus direitos",
+      "exigivel_agora": true,
+      "o_que_exigir": "A companhia tem que informar o motivo e a previsão do atraso ou cancelamento e quais são os seus direitos, sem você precisar caçar essa informação. Peça a declaração de contingência por escrito.",
+      "prazo": null,
+      "norma": "Resolução ANAC nº 819/2026",
+      "vigencia_desde": "2026-11-25",
+      "fonte": "ANAC — Resolução nº 819/2026 (informação ao passageiro, vigente desde 25/11/2026) https://www.anac.gov.br/",
+      "data_fonte": "2026-12-18"
+    },
+    {
+      "id": "comunicacao",
+      "titulo": "Comunicação gratuita após 1h — NÃO existe mais",
+      "exigivel_agora": false,
+      "o_que_exigir": "Na regra antiga, após 1h de espera a companhia oferecia comunicação gratuita (ligação/internet). Desde 26/10/2026 esse item saiu da assistência: não adianta cobrar no balcão; o que vale agora é alimentação a partir de 2h e hospedagem a partir de 4h com pernoite.",
+      "prazo": null,
+      "norma": "Resolução ANAC nº 813/2026",
+      "vigencia_desde": "2026-10-26",
+      "fonte": "ANAC — Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
+      "data_fonte": "2026-12-18"
+    },
+    {
+      "id": "alimentacao",
+      "titulo": "Alimentação a partir de 2h de espera",
+      "exigivel_agora": true,
+      "o_que_exigir": "Com 2h ou mais de espera, a companhia deve oferecer alimentação (refeição ou voucher equivalente). Peça no balcão e guarde o comprovante do que for entregue.",
+      "prazo": "a partir de 2h de espera",
+      "norma": "Resolução ANAC nº 813/2026",
+      "vigencia_desde": "2026-10-26",
+      "fonte": "ANAC — Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
+      "data_fonte": "2026-12-18"
+    },
+    {
+      "id": "hospedagem-traslado",
+      "titulo": "Hospedagem e traslado a partir de 4h com pernoite",
+      "exigivel_agora": true,
+      "o_que_exigir": "Com 4h ou mais de espera e pernoite, a companhia deve oferecer hospedagem e o traslado de ida e volta entre aeroporto e hotel. Não aceite pagar do bolso sem antes registrar a negativa.",
+      "prazo": "a partir de 4h de espera, havendo pernoite",
+      "norma": "Resolução ANAC nº 813/2026",
+      "vigencia_desde": "2026-10-26",
+      "fonte": "ANAC — Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
+      "data_fonte": "2026-12-18"
+    },
+    {
+      "id": "reembolso-despesas",
+      "titulo": "Reembolso das despesas comprovadas em até 7 dias",
+      "exigivel_agora": true,
+      "o_que_exigir": "Se a companhia não conseguiu prestar a assistência devida, você pode gastar por conta própria (alimentação, hospedagem, traslado) e pedir o reembolso das despesas comprovadas: guarde notas e recibos e protocole o pedido; o pagamento deve sair em até 7 dias.",
+      "prazo": "pagamento em até 7 dias do pedido com comprovantes",
+      "norma": "Resolução ANAC nº 813/2026",
+      "vigencia_desde": "2026-10-26",
+      "fonte": "ANAC — Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
+      "data_fonte": "2026-12-18"
+    },
+    {
+      "id": "reacomodacao-reembolso",
+      "titulo": "Reacomodação ou reembolso do bilhete — a escolha é sua",
+      "exigivel_agora": true,
+      "o_que_exigir": "Em cancelamento, embarque negado ou atraso longo, você escolhe: ser reacomodado no próximo voo disponível (da mesma companhia ou de outra) ou receber o reembolso do trecho não voado. A companhia não pode impor a opção que sai mais barata para ela.",
+      "prazo": null,
+      "norma": "Resolução ANAC nº 400/2016",
+      "vigencia_desde": "2017-03-14",
+      "fonte": "ANAC — Resolução nº 400/2016 https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2016/resolucao-no-400-13-12-2016",
+      "data_fonte": "2026-12-18"
+    },
+    {
+      "id": "assistencia-prioritaria",
+      "titulo": "Assistência prioritária (passageiro com deficiência)",
+      "exigivel_agora": true,
+      "o_que_exigir": "Passageiro com necessidade de assistência especial tem prioridade na assistência, na reacomodação e no embarque, incluindo o acompanhante quando aplicável. Avise a companhia e peça o registro do atendimento prioritário.",
+      "prazo": null,
+      "norma": "Resolução ANAC nº 280/2013",
+      "vigencia_desde": "2013-12-12",
+      "fonte": "ANAC — Resolução nº 280/2013 https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2013/resolucao-no-280-11-07-2013",
+      "data_fonte": "2026-12-18"
+    },
+    {
+      "id": "bagagem",
+      "titulo": "Registro imediato: bagagem extraviada",
+      "exigivel_agora": true,
+      "o_que_exigir": "Registre a ocorrência ainda no aeroporto, no balcão da companhia, e guarde o comprovante do registro (RIB) e a etiqueta da bagagem. Sem esse registro na hora, provar o problema depois fica muito mais difícil; a companhia deve localizar e devolver a bagagem ou indenizar conforme a Resolução nº 400/2016.",
+      "prazo": "registrar imediatamente, ainda no aeroporto",
+      "norma": "Resolução ANAC nº 400/2016",
+      "vigencia_desde": "2017-03-14",
+      "fonte": "ANAC — Resolução nº 400/2016 https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2016/resolucao-no-400-13-12-2016",
+      "data_fonte": "2026-12-18"
+    }
+  ],
+  "exigiveis_agora": [
+    "informacao",
+    "alimentacao",
+    "hospedagem-traslado",
+    "reembolso-despesas",
+    "reacomodacao-reembolso",
+    "assistencia-prioritaria",
+    "bagagem"
+  ],
+  "regras_vigentes_na_referencia": {
+    "assistencia_res_813_2026": true,
+    "informacao_res_819_2026": true
+  },
+  "versao_dados": "2026.12.18",
+  "aviso": "Conteúdo educativo sobre as regras da ANAC vigentes na data de referência; não é aconselhamento jurídico e não substitui a informação oficial da companhia aérea e da ANAC. Guarde comprovantes de tudo."
+}

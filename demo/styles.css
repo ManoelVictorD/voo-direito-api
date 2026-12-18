@@ -1,0 +1,143 @@
+/* voo-direito-api — painel de embarque split-flap.
+   Tokens: azul petróleo, coral de amanhecer, areia de terminal.
+   Nunca a paleta Armadaine. Ver docs/DESIGN.md. */
+:root {
+  --petroleo: #073b4c;
+  --petroleo-fundo: #052b38;
+  --coral: #ff7a59;
+  --coral-forte: #c2410c;
+  --areia: #fff3e2;
+  --papel: #fffaf1;
+  --tinta: #10222b;
+  --tinta-suave: #3d5561;
+  --linha: #d8c9ae;
+  --verde: #0b6e4f;
+  --raio: 14px;
+  --fonte-painel: "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif;
+  --fonte-texto: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--areia); color: var(--tinta);
+  font-family: var(--fonte-texto); line-height: 1.55;
+}
+.painel-topo {
+  background: linear-gradient(180deg, var(--petroleo) 0%, var(--petroleo-fundo) 100%);
+  color: var(--areia); padding: 28px 20px 34px;
+}
+.linha-painel {
+  display: flex; gap: 10px; flex-wrap: wrap; max-width: 1080px; margin: 0 auto 22px;
+  font-family: var(--fonte-painel); letter-spacing: .35em; font-size: .8rem; color: var(--coral);
+}
+.linha-painel span {
+  background: rgba(255, 243, 226, .08); border: 1px solid rgba(255, 243, 226, .25);
+  border-radius: 6px; padding: 6px 12px 6px 16px;
+}
+h1, .contadores, .subtitulo, .nota-topo { max-width: 1080px; margin-left: auto; margin-right: auto; }
+h1 {
+  font-family: var(--fonte-painel); font-weight: 800; letter-spacing: .02em;
+  font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.05; margin-top: 0; margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.subtitulo { font-size: 1.08rem; max-width: 820px; margin-left: max(0px, calc((100% - 1080px) / 2)); }
+.subtitulo strong { color: #ffb59d; }
+.contadores { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+.contadores div {
+  background: var(--areia); color: var(--petroleo-fundo); border-radius: var(--raio);
+  padding: 14px 20px; min-width: 150px; box-shadow: 0 4px 0 var(--coral);
+}
+.contadores strong {
+  display: block; font-family: var(--fonte-painel); font-size: 1.9rem; line-height: 1;
+}
+.contadores span { font-size: .92rem; color: var(--tinta-suave); }
+.nota-topo { margin-top: 14px; font-size: .92rem; color: #cfe3ea; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px; }
+.faixa {
+  background: var(--papel); border-left: 6px solid var(--coral); border-radius: 8px;
+  padding: 14px 18px; margin-bottom: 26px;
+}
+h2 { font-family: var(--fonte-painel); text-transform: uppercase; letter-spacing: .06em; }
+.atalhos { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+button {
+  font: inherit; cursor: pointer; border-radius: 999px; border: 2px solid var(--petroleo);
+  background: var(--papel); color: var(--petroleo-fundo); padding: 8px 16px; font-weight: 600;
+}
+button:hover { background: var(--petroleo); color: var(--areia); }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--coral-forte); outline-offset: 2px;
+}
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+form {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px; align-items: end; background: var(--papel);
+  border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px;
+}
+label { display: grid; gap: 6px; font-weight: 600; }
+select, input[type="range"] { font: inherit; width: 100%; }
+select {
+  padding: 10px; border-radius: 8px; border: 1px solid var(--tinta-suave);
+  background: #fff; color: var(--tinta);
+}
+.espera-linha { display: flex; align-items: center; gap: 12px; }
+#espera-saida {
+  font-family: var(--fonte-painel); font-size: 1.5rem; font-weight: 800;
+  background: var(--petroleo); color: var(--areia); border-radius: 8px;
+  padding: 2px 12px; min-width: 76px; text-align: center;
+}
+.interruptor { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+.interruptor input { width: 20px; height: 20px; accent-color: var(--coral-forte); }
+#botao-ver {
+  background: var(--coral); border-color: var(--coral-forte); color: var(--petroleo-fundo);
+  font-size: 1.05rem; padding: 12px 22px;
+}
+#botao-ver:hover { background: var(--coral-forte); color: #fff; }
+.erro { color: #b91c1c; font-weight: 600; margin: 0; grid-column: 1 / -1; }
+.erro:empty { display: none; }
+.resumo { font-size: 1.12rem; font-weight: 600; margin: 20px 0 6px; }
+.consulta-api { color: var(--tinta-suave); margin: 0 0 8px; overflow-wrap: anywhere; }
+code {
+  background: #f3e5cd; border-radius: 6px; padding: 2px 7px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em;
+}
+.quadro {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px; margin-top: 14px;
+}
+.cartao {
+  background: var(--papel); border: 1px solid var(--linha); border-top: 8px solid var(--petroleo);
+  border-radius: var(--raio); padding: 18px; display: grid; gap: 8px; align-content: start;
+}
+.cartao.exigivel { border-top-color: var(--coral); }
+.cartao h3 { margin: 0; font-size: 1.12rem; }
+.selo {
+  justify-self: start; font-family: var(--fonte-painel); letter-spacing: .18em;
+  font-size: .78rem; font-weight: 800; padding: 4px 10px; border-radius: 6px;
+  background: #e7ded0; color: var(--tinta-suave);
+}
+.exigivel .selo { background: var(--verde); color: #fff; }
+.cartao p { margin: 0; }
+.fonte { font-size: .88rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
+.prazo { font-weight: 700; color: var(--coral-forte); }
+.vazio {
+  background: var(--papel); border: 1px dashed var(--tinta-suave);
+  border-radius: var(--raio); padding: 18px;
+}
+.skeleton {
+  height: 120px; border-radius: 10px;
+  background: linear-gradient(100deg, #eadfc8 40%, #fff6e6 50%, #eadfc8 60%);
+  background-size: 200% 100%; animation: virar 1.2s infinite;
+}
+@keyframes virar { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.api { margin-top: 34px; background: var(--papel); border: 1px solid var(--linha);
+  border-radius: var(--raio); padding: 20px; }
+footer {
+  background: var(--petroleo-fundo); color: #cfe3ea; text-align: center;
+  padding: 18px; font-size: .92rem;
+}
+@media (max-width: 560px) {
+  .contadores div { min-width: 128px; flex: 1; }
+  form { grid-template-columns: 1fr; }
+  .quadro { grid-template-columns: 1fr; }
+}
