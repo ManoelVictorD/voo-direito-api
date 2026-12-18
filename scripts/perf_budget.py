@@ -51,14 +51,11 @@ def main():
         inicio = time.perf_counter()
         resposta = cliente.get("/v1/assistencia", params={"espera_horas": 6})
         if resposta.status_code != 200:
-            raise SystemExit(f'API respondeu {resposta.status_code} na medição')
+            raise SystemExit(f"API respondeu {resposta.status_code} na medição")
         tempos.append((time.perf_counter() - inicio) * 1000)
     api = _p95(tempos)
 
-    demo = sum(
-        os.path.getsize(RAIZ / "demo" / nome)
-        for nome in os.listdir(RAIZ / "demo")
-    )
+    demo = sum(os.path.getsize(RAIZ / "demo" / nome) for nome in os.listdir(RAIZ / "demo"))
     medido = {
         "nucleo_p95_ms": round(nucleo, 3),
         "api_p95_ms": round(api, 2),

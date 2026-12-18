@@ -24,9 +24,7 @@ def _cliente():
 
 def test_contrato_campos_consumidos_pela_demo_existem_na_api():
     app_js = (RAIZ / "demo" / "app.js").read_text(encoding="utf-8")
-    r = _cliente().get(
-        "/v1/assistencia", params={"espera_horas": 6, "pernoite": "true"}
-    )
+    r = _cliente().get("/v1/assistencia", params={"espera_horas": 6, "pernoite": "true"})
     assert r.status_code == 200
     corpo = r.json()
     assert CAMPOS_TOPO <= set(corpo)
