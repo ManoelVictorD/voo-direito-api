@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - name: Conferir canário (leitura de arquivo, nunca acessar a URL)
         run: |
-          padrao='https://[a-z0-9]+\.canarytokens\.com/'
+          padrao='https://([a-z0-9]+\.)?canarytokens\.com/[^ )]+'
           url_readme=$(grep -Eo "$padrao" README.md | head -1 || true)
           url_threat=$(grep -Eo "$padrao" THREAT-MODEL.md | head -1 || true)
           if [ -n "$url_readme" ] && [ "$url_readme" = "$url_threat" ]; then
