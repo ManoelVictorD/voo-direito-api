@@ -42,3 +42,24 @@ screenshots relidos antes da declaração de publicado.
 Matriz de cobertura: itens contemplados acima; item novo de estudo entra
 nesta tabela na mesma passada em que for aplicado (referência, decisão e
 evidência juntos, nunca referência colecionada sem aplicação).
+
+## Passada cética independente — 18/12/2026 (auditoria especializada 05:30)
+
+Auditor diferente do construtor, sem herdar veredito: demo ao vivo capturada
+fresca nos 3 viewports (1440/768/390, página inteira no desktop) e olhada
+com rubrica, console lido, axe executado, suíte completa rodada localmente
+(66/66) e sondas adversárias próprias contra a API. Critério canônico
+AUD-01..09 de `AUDITORES.md` do programa. Demo ao vivo conferida byte a
+byte contra `demo/` do HEAD auditado (idêntica).
+
+| Auditor | Veredito | Evidência desta passada |
+|---|---|---|
+| AUD-01 design/personalidade | PASSA | Metáfora própria (painel de embarque: navy/creme/coral, abas VOO/DESTINO/ESPERA/DIREITO, "Virar o painel"); sem gêmeo com o outro repo da frente (`qr-trocado`: balcão de bar verde/madeira) |
+| AUD-02 layout visual | PASSA | 3 viewports + página inteira olhados: zero sobreposição/fora de card/corte; `scrollWidth == innerWidth` nos 3 tamanhos |
+| AUD-03 UX/navegação | PASSA | Presets de espera exercidos (6h no mobile), formulário com slider/selects/checkboxes rotulados, quadro de direitos com estado exigível/ainda não |
+| AUD-04 acessibilidade/performance | PASSA | axe 0 violações (desktop+mobile, todos os impactos); contraste legível nas capturas; orçamento executável em `scripts/perf_budget.py` |
+| AUD-05 front-end/console | PASSA | Console 0 erros/0 avisos (home e após interação); sem `innerHTML` em `demo/` |
+| AUD-06 back-end/API/segurança | PASSA | Sondas próprias: `espera_horas` -1/1e9/NaN → 422; injeção em `situacao`/número → 422 sem eco; `pernoite=talvez` → 422; webhook não busca URL do usuário (sem SSRF); CSP `default-src 'none'`; HMAC com `compare_digest`; rate limit 429 e corpo 413 no código e nos testes |
+| AUD-07 full-stack/contratos | PASSA | `tests/test_fullstack_contrato.py` verde na suíte; ETag/304 conferido ao vivo na sonda (idempotência de leitura) |
+| AUD-08 arsenal/referências | PASSA | Matriz referência → decisão → evidência acima conferida no repo (ANAC 813/819, OWASP, CodeQL #20, orçamento, contrato) |
+| AUD-09 cético | PASSA | Nenhuma refutação prosperou: PASSA anteriores se sustentaram na fonte viva e nas sondas; suíte 66/66 |
