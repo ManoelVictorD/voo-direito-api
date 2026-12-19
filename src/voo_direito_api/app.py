@@ -219,7 +219,6 @@ def create_app(config: Config | None = None) -> FastAPI:
         )
         return resposta
 
-
     @app.middleware("http")
     async def observabilidade(request: Request, call_next):  # noqa: ANN001
         """Request-id + log JSON sem PII + métricas RED (ESP-05/20)."""
@@ -233,10 +232,18 @@ def create_app(config: Config | None = None) -> FastAPI:
         if resposta.status_code >= 400:
             metricas["erros"] += 1
         resposta.headers["X-Request-ID"] = request_id
-        logging.getLogger(__name__ + ".observabilidade").info(json.dumps({
-            "request_id": request_id, "metodo": request.method,
-            "rota": request.url.path, "status": resposta.status_code,
-            "duracao_ms": round(duracao, 2)}, ensure_ascii=False))
+        logging.getLogger(__name__ + ".observabilidade").info(
+            json.dumps(
+                {
+                    "request_id": request_id,
+                    "metodo": request.method,
+                    "rota": request.url.path,
+                    "status": resposta.status_code,
+                    "duracao_ms": round(duracao, 2),
+                },
+                ensure_ascii=False,
+            )
+        )
         return resposta
 
     def exigir_chave(x_api_key: str | None) -> None:
@@ -326,7 +333,6 @@ def create_app(config: Config | None = None) -> FastAPI:
             )
         except EntradaInvalida as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from None
-
 
     @app.get("/metrics", include_in_schema=False)
     def metrics() -> dict[str, float]:

@@ -77,3 +77,9 @@ por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enab
 |---|---|---|
 | AUD-06 back-end/API/segurança | PASSA | Matriz CodeQL cobre `javascript-typescript`, `python` com security-extended e category por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enable`) antes do push. |
 | AUD-09 cético | PASSA | Linguagens presentes conferidas pela árvore do repo contra a matriz declarada, sem linguagem fora da análise. |
+
+## Onda H3 2026-12-19 — fechamento de auditoria
+
+- Causa/correcao: CI no HEAD `8a4de3c` vermelho so no job build+lint+testes+audit, passo `ruff format --check .` (src/voo_direito_api/app.py fora do formato: linhas em branco duplicadas e log JSON compactado). Correcao e so formatacao no padrao do ruff, sem mudanca de comportamento nem afrouxamento de gate.
+- Verificacao: diff conferido arquivo a arquivo, sintaxe/teste local do arquivo alterado e CI no HEAD resultante acompanhado ate concluir; estado real do alerta conferido apos a analise CodeQL no novo HEAD (alerta de Scorecard, quando houver, e classe separada).
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
