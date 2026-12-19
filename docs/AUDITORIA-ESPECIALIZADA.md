@@ -63,3 +63,17 @@ byte contra `demo/` do HEAD auditado (idêntica).
 | AUD-07 full-stack/contratos | PASSA | `tests/test_fullstack_contrato.py` verde na suíte; ETag/304 conferido ao vivo na sonda (idempotência de leitura) |
 | AUD-08 arsenal/referências | PASSA | Matriz referência → decisão → evidência acima conferida no repo (ANAC 813/819, OWASP, CodeQL #20, orçamento, contrato) |
 | AUD-09 cético | PASSA | Nenhuma refutação prosperou: PASSA anteriores se sustentaram na fonte viva e nas sondas; suíte 66/66 |
+
+## Auditoria 2026-12-19: CodeQL por linguagem e workflows ativos
+
+Classes novas da auditoria recorrente fechadas nesta passada:
+`wf-codeql-linguagens` e `gh-workflows-ativos`. O job CodeQL do CI virou
+matriz com todas as linguagens de código presentes no repo (`javascript-typescript`, `python`),
+`queries: security-extended` e `category: "/language:${{ matrix.language }}"`
+por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enable`) antes do push. Nenhuma action nova: pins por SHA e
+`actions.lock` inalterados.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-06 back-end/API/segurança | PASSA | Matriz CodeQL cobre `javascript-typescript`, `python` com security-extended e category por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enable`) antes do push. |
+| AUD-09 cético | PASSA | Linguagens presentes conferidas pela árvore do repo contra a matriz declarada, sem linguagem fora da análise. |
