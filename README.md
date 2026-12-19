@@ -19,6 +19,10 @@ https://manoelvictord.github.io/voo-direito-api/
 > não é aconselhamento jurídico e não substitui a informação oficial da
 > companhia aérea e da ANAC. Guarde comprovantes de tudo.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## Uso rápido
 
 ```bash
