@@ -319,9 +319,7 @@ def create_app(config: Config | None = None) -> FastAPI:
         # AUD-06 21/12/2026: float() aceitava "3\n", " 3 " e "1_0";
         # entrada numérica é estrita (dígitos, decimal . ou ,).
         if not re.fullmatch(r"\d{1,3}(?:[.,]\d{1,2})?", espera_horas):
-            raise HTTPException(
-                status_code=422, detail="espera_horas deve ser um número de horas"
-            )
+            raise HTTPException(status_code=422, detail="espera_horas deve ser um número de horas")
         try:
             espera = float(espera_horas.replace(",", "."))
         except ValueError:
