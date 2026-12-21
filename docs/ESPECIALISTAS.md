@@ -87,3 +87,19 @@ Matriz disciplina × repo zerada: A/V = aplicado nesta elevação e/ou verificad
 ### Testes (matriz de camadas)
 
 Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/visual/axe/teclado/performance/carga/fuzz/mutação/property-based/segurança SAST/SCA/DAST/secret/frescor conforme superfície); camada sem superfície = N/A justificado na matriz acima. Frente adversarial por IA automatizada no CI onde há superfície de IA/MCP/RAG; sem IA = N/A por superfície inexistente. Nenhum teste pulado; ambiente ausente falha alto.
+
+## Varredura semanal 2026-12-21 — AUD-03/AUD-06 (HEAD `01357a0623a0`)
+
+- **Referência:** mecânica semanal 06:41 reprovou AUD-03 e AUD-06 com
+  evidência amarrada a HEAD anterior ao push da frente 05:30; snapshot
+  sincronizado para `01357a0623a0` antes da passada.
+- **Decisão:** exercer de verdade. AUD-03: percurso nos 3 viewports
+  com toque nos cenários, foco de teclado, estados e screenshots
+  olhados. AUD-06: sondas adversárias contra a API real (validação,
+  authz por chave, replay de assinatura, corpo gigante, cache/ETag,
+  fail-closed de produção; SSRF sem superfície de URL do usuário).
+- **Evidência:** UX sem defeito; dois defeitos de back-end corrigidos
+  na raiz — `/metrics` público com API fechada por chave e
+  espera_horas aceitando controle/espaço via `float()`. Regressão em
+  `tests/test_regressao_aud06_2026_12_21.py`, suíte 75 passados,
+  vereditos em `docs/AUDITORIA-ESPECIALIZADA.md`.

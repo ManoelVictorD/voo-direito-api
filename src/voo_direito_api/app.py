@@ -16,6 +16,7 @@ import hashlib
 import hmac
 import json
 import logging
+import re
 import time
 import uuid
 from collections import OrderedDict
@@ -315,6 +316,12 @@ def create_app(config: Config | None = None) -> FastAPI:
     ) -> dict[str, Any]:
         if espera_horas is None:
             raise HTTPException(status_code=422, detail="espera_horas é obrigatório")
+        # AUD-06 21/12/2026: float() aceitava "3\n", " 3 " e "1_0";
+        # entrada numérica é estrita (dígitos, decimal . ou ,).
+        if not re.fullmatch(r"\d{1,3}(?:[.,]\d{1,2})?", espera_horas):
+            raise HTTPException(
+                status_code=422, detail="espera_horas deve ser um número de horas"
+            )
         try:
             espera = float(espera_horas.replace(",", "."))
         except ValueError:
@@ -335,8 +342,14 @@ def create_app(config: Config | None = None) -> FastAPI:
             raise HTTPException(status_code=422, detail=str(exc)) from None
 
     @app.get("/metrics", include_in_schema=False)
-    def metrics() -> dict[str, float]:
-        """Métricas RED agregadas, sem dado pessoal (ESP-20)."""
+    def metrics(x_api_key: str | None = Header(default=None)) -> dict[str, float]:
+        """Métricas RED agregadas, sem dado pessoal (ESP-20).
+
+        AUD-06 21/12/2026: com chave configurada (produção), métrica
+        operacional também exige a chave — antes era pública mesmo
+        com a API fechada por chave.
+        """
+        exigir_chave(x_api_key)
         total = metricas["requisicoes"]
         return {
             "requisicoes": total,

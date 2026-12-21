@@ -107,3 +107,15 @@ inventado nesta passada focada em layout.
 | AUD-07 full-stack integração | PASSA (mantido) | Fluxo principal intacto na captura local. |
 | AUD-08 arsenal/referências | PASSA (mantido) | Correção segue A149 (matriz de larguras) sem molde novo. |
 | AUD-09 cético independente | PASSA | Re-medição pós-correção nas 5 larguras contra o erro nomeado; nenhum culpado fora de contêiner rolável. |
+
+## Varredura semanal 2026-12-21 — AUD-03 UX/navegação e AUD-06 back-end/segurança
+
+Base auditada: HEAD `01357a0623a0` (snapshot sincronizado com o remoto
+antes da passada; evidência da mecânica semanal 06:41). Percurso e
+provas executados de verdade, defeito corrigido na raiz com regressão
+nomeada.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-03 UX/navegação/responsivo | PASSA | Percurso do usuário exercitado em 3 viewports (390/768/1440, Chromium headless, screenshots olhados): HTTP 200, overflow 0px, console 0 erros, nenhum alvo de toque abaixo de 40px, foco de teclado visível (outline sólido 3px) percorrendo skip-link, cenários, slider, selects e checkboxes; cliques reais nos 4 cenários (1h30, 3h, 6h, cancelado) e em Virar o painel, com o painel reagindo a cada estado. Nenhum defeito de UX encontrado nesta passada. |
+| AUD-06 back-end/API/dados/segurança | PASSA | Validação de servidor, authz e contratos exercitados com sondas adversárias próprias (espera nan/inf/negativa/gigante, referência fora do intervalo, situação injetada, webhook sem chave e com chave errada, assinatura com replay de 1h recusada e nova aceita, corpo gigante 413, JSON inválido/array 422, ETag/304, produção sem chave não sobe fail-closed): defeitos reais achados e corrigidos na raiz em `src/voo_direito_api/app.py` — `/metrics` era público mesmo com a API fechada por chave (agora exige a chave quando configurada) e `float()` aceitava espera_horas com controle/espaço ("3\n", "1_0"), agora entrada numérica estrita. Regressão nomeada em `tests/test_regressao_aud06_2026_12_21.py`; suíte completa 75 passados, 1 pulado. SSRF: sem superfície de busca por URL do usuário; webhook só assina/valida HMAC, nunca chama destino externo. Frescor: norma com vigência, fonte https e data da fonte validadas na carga dos dados. |
