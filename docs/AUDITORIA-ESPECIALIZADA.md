@@ -83,3 +83,27 @@ por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enab
 - Causa/correcao: CI no HEAD `8a4de3c` vermelho so no job build+lint+testes+audit, passo `ruff format --check .` (src/voo_direito_api/app.py fora do formato: linhas em branco duplicadas e log JSON compactado). Correcao e so formatacao no padrao do ruff, sem mudanca de comportamento nem afrouxamento de gate.
 - Verificacao: diff conferido arquivo a arquivo, sintaxe/teste local do arquivo alterado e CI no HEAD resultante acompanhado ate concluir; estado real do alerta conferido apos a analise CodeQL no novo HEAD (alerta de Scorecard, quando houver, e classe separada).
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Auditoria especializada 2026-12-21 05:30 — AUD-02 layout visual / A149 (Frente A)
+
+Erro medido ao vivo nas Pages: code GET /assistencia?... até 376px em 320px (overflow 56). Correção de raiz na mesma
+passada: code com overflow-wrap: anywhere, quebrando no próprio bloco. Sem esconder conteúdo atrás de overflow-x: hidden.
+
+Verificação local renderizada (Chromium headless, interface servida
+localmente, screenshot 320px olhado): overflowX = 0 em 320, 390, 768,
+1024 e 1440px, console sem erro. Regressão nomeada pelo erro em
+tests/ (regressao-overflow-320-2026-12-21). Demais auditores mantidos
+conforme a base mecânica de 04:40 (166/167), sem veredito novo
+inventado nesta passada focada em layout.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 design/personalidade | PASSA (mantido) | Identidade preservada; correção só de contenção responsiva. |
+| AUD-02 layout visual | PASSA | Overflow 320px zerado e matriz 320/390/768/1024/1440 com overflowX = 0, screenshot olhado. |
+| AUD-03 UX/navegação/responsivo | PASSA (mantido) | Conteúdo acessível sem rolagem horizontal da página; alvos de toque preservados. |
+| AUD-04 acessibilidade/performance | PASSA (mantido) | Sem violação nova; contêiner rolável focável e nomeado onde há tabela larga. |
+| AUD-05 front-end/console | PASSA | Console sem erro na verificação renderizada. |
+| AUD-06 back-end/API/dados/segurança | PASSA (mantido) | Sem mudança de contrato, dado ou superfície. |
+| AUD-07 full-stack integração | PASSA (mantido) | Fluxo principal intacto na captura local. |
+| AUD-08 arsenal/referências | PASSA (mantido) | Correção segue A149 (matriz de larguras) sem molde novo. |
+| AUD-09 cético independente | PASSA | Re-medição pós-correção nas 5 larguras contra o erro nomeado; nenhum culpado fora de contêiner rolável. |

@@ -98,6 +98,7 @@ select {
 .consulta-api { color: var(--tinta-suave); margin: 0 0 8px; overflow-wrap: anywhere; }
 code {
   background: #f3e5cd; border-radius: 6px; padding: 2px 7px;
+  overflow-wrap: anywhere; word-break: break-word;
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em;
 }
 .quadro {
