@@ -103,3 +103,6 @@ Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/
   espera_horas aceitando controle/espaço via `float()`. Regressão em
   `tests/test_regressao_aud06_2026_12_21.py`, suíte 75 passados,
   vereditos em `docs/AUDITORIA-ESPECIALIZADA.md`.
+
+
+- Operação e incidente (ESP-20): procedimento em `docs/RUNBOOK.md`, com sintomas, diagnóstico, mitigação, rollback e taxa de queima do orçamento de erro.
