@@ -159,7 +159,7 @@ def create_app(config: Config | None = None) -> FastAPI:
             "ANAC: informação (Res. 819/2026), alimentação a partir de 2h e "
             "hospedagem/traslado a partir de 4h com pernoite (Res. 813/2026), "
             "reembolso de despesas comprovadas em até 7 dias, reacomodação ou "
-            "reembolso, assistência prioritária e bagagem — cada direito com "
+            "reembolso, assistência prioritária e bagagem, cada direito com "
             "norma, vigência, fonte e data. Webhook de mudança de regra "
             "assinado, cache com ETag e auditoria sem dado pessoal."
         ),

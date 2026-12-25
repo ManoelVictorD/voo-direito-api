@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
             print(resultado["resumo"])
             for direito in resultado["direitos"]:
                 marca = "EXIGÍVEL" if direito["exigivel_agora"] else "ainda não"
-                print(f"  [{marca}] {direito['titulo']} — {direito['norma']}")
+                print(f"  [{marca}] {direito['titulo']}: {direito['norma']}")
                 print(f"      {direito['o_que_exigir']}")
             print(resultado["aviso"])
         return 0

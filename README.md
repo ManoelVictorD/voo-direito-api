@@ -44,7 +44,7 @@ Resposta (trecho real, referência 18/12/2026):
     {"id": "alimentacao", "titulo": "Alimentação a partir de 2h de espera",
      "exigivel_agora": true, "prazo": "a partir de 2h de espera",
      "norma": "Resolução ANAC nº 813/2026", "vigencia_desde": "2026-10-26",
-     "fonte": "ANAC — Resolução nº 813/2026 ... https://www.anac.gov.br/",
+     "fonte": "ANAC, Resolução nº 813/2026 ... https://www.anac.gov.br/",
      "data_fonte": "2026-12-18"}
   ]
 }
@@ -82,7 +82,7 @@ valor fora do domínio é `422` sem eco da entrada.
 
 - **Núcleo determinístico** (`src/voo_direito_api/core/direitos.py`): faixas de
   2h/4h, pernoite, reembolso de despesas, reacomodação/reembolso, assistência
-  prioritária e bagagem — cada direito com norma, vigência, fonte e data.
+  prioritária e bagagem, cada direito com norma, vigência, fonte e data.
   Referência anterior à vigência nunca aplica a regra nova.
 - **Dados versionados** (`data/regras-anac.json`): normas com fonte https e
   data; frescor com validade que faz o CI falhar quando vence

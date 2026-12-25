@@ -126,7 +126,7 @@ def consultar_direitos(
     direitos.append(
         _direito(
             "comunicacao",
-            "Comunicação gratuita após 1h — NÃO existe mais",
+            "Comunicação gratuita após 1h, NÃO existe mais",
             False,
             "Na regra antiga, após 1h de espera a companhia oferecia comunicação "
             "gratuita (ligação/internet). Desde 26/10/2026 esse item saiu da "
@@ -201,7 +201,7 @@ def consultar_direitos(
         direitos.append(
             _direito(
                 "reacomodacao-reembolso",
-                "Reacomodação ou reembolso do bilhete — a escolha é sua",
+                "Reacomodação ou reembolso do bilhete, a escolha é sua",
                 True,
                 "Em cancelamento, embarque negado ou atraso longo, você escolhe: "
                 "ser reacomodado no próximo voo disponível (da mesma companhia "
@@ -254,7 +254,7 @@ def consultar_direitos(
     else:
         resumo = (
             f"Com {_horas(espera)} de espera ({situacao}), nenhuma faixa de "
-            "assistência foi atingida ainda; acompanhe o relógio — alimentação "
+            "assistência foi atingida ainda; acompanhe o relógio: alimentação "
             "a partir de 2h, hospedagem a partir de 4h com pernoite."
         )
     meta = metadados()
