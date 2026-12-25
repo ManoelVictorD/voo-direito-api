@@ -18,7 +18,7 @@ function direitos(espera, pernoite, pcd, situacao, negada, bagagem) {
       "contingência por escrito.", norma: NORMAS.info, prazo: null
   });
   lista.push({
-    titulo: "Comunicação gratuita após 1h — NÃO existe mais", exigivel: false,
+    titulo: "Comunicação gratuita após 1h, NÃO existe mais", exigivel: false,
     texto: "Na regra antiga, após 1h de espera havia comunicação gratuita. " +
       "Desde 26/10/2026 esse item saiu da assistência: o que vale agora é " +
       "alimentação a partir de 2h e hospedagem a partir de 4h com pernoite.",
@@ -62,7 +62,7 @@ function direitos(espera, pernoite, pcd, situacao, negada, bagagem) {
   }
   if (situacao !== "atraso" || espera >= 4) {
     lista.push({
-      titulo: "Reacomodação ou reembolso do bilhete — a escolha é sua", exigivel: true,
+      titulo: "Reacomodação ou reembolso do bilhete, a escolha é sua", exigivel: true,
       texto: "Em cancelamento, embarque negado ou atraso longo, você escolhe: ser " +
         "reacomodado no próximo voo disponível ou receber o reembolso do trecho " +
         "não voado. A companhia não pode impor a opção mais barata para ela.",

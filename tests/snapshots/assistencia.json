@@ -8,7 +8,7 @@
     "bagagem": "extraviada",
     "referencia": "2026-12-18"
   },
-  "resumo": "Com 6h de espera (cancelamento), você já pode exigir: Informação clara sobre o voo e os seus direitos, Alimentação a partir de 2h de espera, Hospedagem e traslado a partir de 4h com pernoite, Reembolso das despesas comprovadas em até 7 dias, Reacomodação ou reembolso do bilhete — a escolha é sua, Assistência prioritária (passageiro com deficiência), Registro imediato: bagagem extraviada.",
+  "resumo": "Com 6h de espera (cancelamento), você já pode exigir: Informação clara sobre o voo e os seus direitos, Alimentação a partir de 2h de espera, Hospedagem e traslado a partir de 4h com pernoite, Reembolso das despesas comprovadas em até 7 dias, Reacomodação ou reembolso do bilhete, a escolha é sua, Assistência prioritária (passageiro com deficiência), Registro imediato: bagagem extraviada.",
   "direitos": [
     {
       "id": "informacao",
@@ -18,18 +18,18 @@
       "prazo": null,
       "norma": "Resolução ANAC nº 819/2026",
       "vigencia_desde": "2026-11-25",
-      "fonte": "ANAC — Resolução nº 819/2026 (informação ao passageiro, vigente desde 25/11/2026) https://www.anac.gov.br/",
+      "fonte": "ANAC, Resolução nº 819/2026 (informação ao passageiro, vigente desde 25/11/2026) https://www.anac.gov.br/",
       "data_fonte": "2026-12-18"
     },
     {
       "id": "comunicacao",
-      "titulo": "Comunicação gratuita após 1h — NÃO existe mais",
+      "titulo": "Comunicação gratuita após 1h, NÃO existe mais",
       "exigivel_agora": false,
       "o_que_exigir": "Na regra antiga, após 1h de espera a companhia oferecia comunicação gratuita (ligação/internet). Desde 26/10/2026 esse item saiu da assistência: não adianta cobrar no balcão; o que vale agora é alimentação a partir de 2h e hospedagem a partir de 4h com pernoite.",
       "prazo": null,
       "norma": "Resolução ANAC nº 813/2026",
       "vigencia_desde": "2026-10-26",
-      "fonte": "ANAC — Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
+      "fonte": "ANAC, Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
       "data_fonte": "2026-12-18"
     },
     {
@@ -40,7 +40,7 @@
       "prazo": "a partir de 2h de espera",
       "norma": "Resolução ANAC nº 813/2026",
       "vigencia_desde": "2026-10-26",
-      "fonte": "ANAC — Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
+      "fonte": "ANAC, Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
       "data_fonte": "2026-12-18"
     },
     {
@@ -51,7 +51,7 @@
       "prazo": "a partir de 4h de espera, havendo pernoite",
       "norma": "Resolução ANAC nº 813/2026",
       "vigencia_desde": "2026-10-26",
-      "fonte": "ANAC — Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
+      "fonte": "ANAC, Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
       "data_fonte": "2026-12-18"
     },
     {
@@ -62,18 +62,18 @@
       "prazo": "pagamento em até 7 dias do pedido com comprovantes",
       "norma": "Resolução ANAC nº 813/2026",
       "vigencia_desde": "2026-10-26",
-      "fonte": "ANAC — Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
+      "fonte": "ANAC, Resolução nº 813/2026 (assistência ao passageiro, vigente desde 26/10/2026) https://www.anac.gov.br/",
       "data_fonte": "2026-12-18"
     },
     {
       "id": "reacomodacao-reembolso",
-      "titulo": "Reacomodação ou reembolso do bilhete — a escolha é sua",
+      "titulo": "Reacomodação ou reembolso do bilhete, a escolha é sua",
       "exigivel_agora": true,
       "o_que_exigir": "Em cancelamento, embarque negado ou atraso longo, você escolhe: ser reacomodado no próximo voo disponível (da mesma companhia ou de outra) ou receber o reembolso do trecho não voado. A companhia não pode impor a opção que sai mais barata para ela.",
       "prazo": null,
       "norma": "Resolução ANAC nº 400/2016",
       "vigencia_desde": "2017-03-14",
-      "fonte": "ANAC — Resolução nº 400/2016 https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2016/resolucao-no-400-13-12-2016",
+      "fonte": "ANAC, Resolução nº 400/2016 https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2016/resolucao-no-400-13-12-2016",
       "data_fonte": "2026-12-18"
     },
     {
@@ -84,7 +84,7 @@
       "prazo": null,
       "norma": "Resolução ANAC nº 280/2013",
       "vigencia_desde": "2013-12-12",
-      "fonte": "ANAC — Resolução nº 280/2013 https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2013/resolucao-no-280-11-07-2013",
+      "fonte": "ANAC, Resolução nº 280/2013 https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2013/resolucao-no-280-11-07-2013",
       "data_fonte": "2026-12-18"
     },
     {
@@ -95,7 +95,7 @@
       "prazo": "registrar imediatamente, ainda no aeroporto",
       "norma": "Resolução ANAC nº 400/2016",
       "vigencia_desde": "2017-03-14",
-      "fonte": "ANAC — Resolução nº 400/2016 https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2016/resolucao-no-400-13-12-2016",
+      "fonte": "ANAC, Resolução nº 400/2016 https://www.anac.gov.br/assuntos/legislacao/legislacao-1/resolucoes/resolucoes-2016/resolucao-no-400-13-12-2016",
       "data_fonte": "2026-12-18"
     }
   ],
