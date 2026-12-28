@@ -15,7 +15,7 @@ pydantic==2.14.4
 pydantic-core==2.50.5
 python-dotenv==1.2.4
 PyYAML==6.0.5
-starlette==1.10.0
+starlette==1.11.2
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 uvicorn[standard]==0.56.0
